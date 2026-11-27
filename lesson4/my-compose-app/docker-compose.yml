@@ -1,0 +1,24 @@
+services:
+  db:
+    image: postgres:17
+    ports:
+      - "5500:5432"
+    environment:
+      POSTGRES_DB: micro_db
+      POSTGRES_USER: admin
+      POSTGRES_PASSWORD: secret123
+    volumes:
+      - db_data:/var/lib/postgresql/data
+
+  web:
+    image: node:20
+    working_dir: /app
+    ports:
+      - "3000:3000"
+    volumes:
+      - ./web/:/app
+      - /app/node_modules
+    command: sh -c "npm i && npm run dev"
+
+volumes:
+  db_data:
